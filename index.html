@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHROMA LUXE — Interactive 3D Crystal Beauty Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand-mark">
+      <div>
+        <div class="brand-wordmark">CHROMA LUXE</div>
+        <div class="brand-sub">3D Crystal Beauty Atelier</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#scroll-stage">3D Film</a>
+      <a href="#studio-3d">3D Lab</a>
+      <a href="#nail-catalog">Nail Lacquers</a>
+      <a href="#makeup-catalog">Makeup Atelier</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-ghost" id="btn-open-inquiry">Client Inquiry</button>
+      <button class="btn-gold" id="btn-open-bag">
+        Bag <span class="bag-badge" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SECTION 1: SCROLL-DRIVEN 3D HERO SEQUENCE (APPLE / SONY STYLE) -->
+  <main id="top">
+    <section class="scroll-hero" id="scroll-stage">
+      <div class="scroll-hero-sticky">
+        <canvas id="hero-seq-canvas"></canvas>
+        <div class="hero-vignette"></div>
+
+        <!-- Chapter 1: 0% - 22% -->
+        <div class="hero-chapter active" data-start="0" data-end="0.22">
+          <div class="hero-chapter-box">
+            <div class="eyebrow">No. 01 · Neon Ruby Velvet</div>
+            <h1 class="hero-title">Liquid <em>Crystal</em><br/>Couture.</h1>
+            <p class="hero-copy">
+              Scroll slowly to uncap the heavy faceted flacon, reveal the brushed champagne-gold collar, and watch chameleon micro-pearl lacquer suspended in mid-air.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#studio-3d" class="btn-gold">Spin 3D Model</a>
+              <a href="#nail-catalog" class="btn-ghost">Shop Collection</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter 2: 28% - 52% -->
+        <div class="hero-chapter" data-start="0.28" data-end="0.52">
+          <div class="hero-chapter-box right">
+            <div class="eyebrow">Architecture · Optical Glass</div>
+            <h2 class="hero-title" style="font-size:clamp(2.2rem,4.2vw,3.8rem);">Cut Like Fine<br/><em>Jewelry.</em></h2>
+            <p class="hero-copy">
+              Precision octagonal bevels amplify every studio highlight into crisp ruby-magenta caustics across a weighted crystal base.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chapter 3: 58% - 79% -->
+        <div class="hero-chapter" data-start="0.58" data-end="0.79">
+          <div class="hero-chapter-box">
+            <div class="eyebrow">Formula · 10-Day Mirror Gel</div>
+            <h2 class="hero-title" style="font-size:clamp(2.2rem,4.2vw,3.8rem);">Chameleon<br/><em>Pigment Drip.</em></h2>
+            <p class="hero-copy">
+              Hyper-glossy neon-magenta pearl suspension shifts smoothly from deep velvet crimson to luminous orchid under studio light.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chapter 4: 85% - 105% (Right side so bottle stays 100% unobstructed!) -->
+        <div class="hero-chapter" data-start="0.85" data-end="1.05">
+          <div class="hero-chapter-box right">
+            <div class="eyebrow">Interactive 3D Studio Below</div>
+            <h2 class="hero-title" style="font-size:clamp(2.1rem,3.8vw,3.4rem);margin-bottom:14px;">Hold It In <em>360°.</em></h2>
+            <p class="hero-copy">
+              Drag the real faceted crystal flacon, open the brush wand, and shift between all 8 chameleon shades in real time.
+            </p>
+            <a href="#studio-3d" class="btn-gold">Enter 3D Chameleon Lab ↓</a>
+          </div>
+        </div>
+
+        <div class="seq-loader" id="seq-loader">Loading 3D Sequence…</div>
+
+        <div class="hero-progress-rail">
+          <span class="hero-progress-label" id="hero-progress-label">Frame 001 / 001</span>
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="hero-progress-fill"></div>
+          </div>
+          <span class="hero-progress-label">Scroll</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: REAL INTERACTIVE 3D CHAMELEON BOTTLE LAB (BLENDER GLB + THREE.JS) -->
+    <section class="studio-section" id="studio-3d">
+      <div class="section-wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Real Studio 360° Turntable · Drag-to-Spin Frames</div>
+            <h2 class="section-title">360° Chameleon <em>3D Atelier</em></h2>
+            <p class="section-desc">
+              Drag left or right to spin the real studio-shot crystal flacon seamlessly 360°, tap any shade to shift the live liquid lacquer, open the brush for the real glossy drip, or view each shade's 2K portrait.
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="canvas-3d-shell">
+            <canvas id="three-bottle-canvas"></canvas>
+
+              <div class="viewer-hud-top">
+              <div class="hud-pill"><span class="hud-dot"></span> Real 360° Studio · Drag Left / Right</div>
+              <div class="hud-pill" id="hud-shade-label">No. 01 · Neon Ruby Velvet</div>
+            </div>
+
+            <div class="viewer-hud-bottom">
+              <div class="viewer-btn-group">
+                <button class="viewer-chip active" data-light="obsidian">Obsidian</button>
+                <button class="viewer-chip" data-light="neon">Neon Rim</button>
+                <button class="viewer-chip" data-light="gold">24K Gold</button>
+              </div>
+              <div class="viewer-btn-group">
+                <button class="viewer-chip" id="btn-toggle-cap">Open Brush</button>
+                <button class="viewer-chip" id="btn-toggle-photo">2K Photo</button>
+                <button class="viewer-chip active" id="btn-toggle-rotate">Auto Spin</button>
+                <button class="viewer-chip" id="btn-reset-cam">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shade-panel">
+            <div class="eyebrow" id="panel-category">Chameleon Neon</div>
+            <h3 class="font-serif" id="panel-name" style="font-size:2.3rem;margin:0;line-height:1.05;">Neon Ruby Velvet</h3>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:8px;font-size:0.82rem;color:var(--gold-light);">
+              <span id="panel-rating">★ 4.4</span>
+              <span style="color:var(--muted);" id="panel-reviews">(278 verified ratings)</span>
+            </div>
+
+            <div class="shade-price-row">
+              <span class="shade-price" id="panel-price">₹479</span>
+              <span class="shade-mrp" id="panel-mrp">₹599</span>
+              <span class="discount-pill" id="panel-discount">20% OFF</span>
+            </div>
+
+            <p id="panel-desc" style="font-size:0.88rem;line-height:1.6;color:#b4b2c2;margin:10px 0 0;"></p>
+
+            <div class="swatch-grid" id="swatch-grid"></div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+              <button class="btn-gold" id="btn-panel-add" style="flex:1;">Add Shade To Bag</button>
+              <button class="btn-ghost" id="btn-panel-inquiry">Wholesale Quote</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Heavy Optical Crystal</strong>
+            <span>Thick chamfered flacon base with scratch-resistant lacquer seal.</span>
+          </div>
+          <div class="trust-item">
+            <strong>10-Day Mirror Wear</strong>
+            <span>Chip-resistant neon pearl formula with UV-free high gloss.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Vegan & 12-Free</strong>
+            <span>Zero toluene, formaldehyde, parabens, or animal testing.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Client & Salon Bulk</strong>
+            <span>Custom launch pricing & wholesale dispatch across India.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 8 NAIL LACQUERS CATALOG -->
+    <section class="section-wrap" id="nail-catalog">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Signature Flacons · 8 Shades</div>
+          <h2 class="section-title">Chameleon <em>Nail Lacquers</em></h2>
+          <p class="section-desc">
+            Every shade photographed in dark studio light with crisp glass reflections, Indian launch pricing, and verified 4.3–4.4★ customer ratings.
+          </p>
+        </div>
+        <div class="filter-row" id="nail-filters">
+          <button class="filter-pill active" data-cat="All">All (8)</button>
+          <button class="filter-pill" data-cat="Chameleon Neon">Chameleon Neon</button>
+          <button class="filter-pill" data-cat="Velvet Chrome">Velvet Chrome</button>
+          <button class="filter-pill" data-cat="Metallic Foil">Metallic Foil</button>
+        </div>
+      </div>
+      <div class="product-grid" id="nail-grid"></div>
+    </section>
+
+    <!-- SECTION 4: 8 MAKEUP COUTURE ESSENTIALS -->
+    <section class="section-wrap" id="makeup-catalog" style="border-top:1px solid var(--border);">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Editorial Beauty Collection · 8 Essentials</div>
+          <h2 class="section-title">Makeup <em>Couture Atelier</em></h2>
+          <p class="section-desc">
+            From cashmere-matte lip couture and mirror lip oils to duochrome eyeshadow palettes and liquid champagne illuminators.
+          </p>
+        </div>
+        <div class="filter-row" id="makeup-filters">
+          <button class="filter-pill active" data-cat="All">All (8)</button>
+          <button class="filter-pill" data-cat="Lip Couture">Lip Couture</button>
+          <button class="filter-pill" data-cat="Eye Atelier">Eye Atelier</button>
+          <button class="filter-pill" data-cat="Complexion">Complexion & Cheek</button>
+        </div>
+      </div>
+      <div class="product-grid" id="makeup-grid"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="font-serif" style="font-size:1.35rem;letter-spacing:0.22em;color:var(--text);">CHROMA LUXE</span>
+        <span style="margin-left:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--border-gold);color:var(--gold-light);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;">3D Studio Showcase · INR (₹)</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <button class="btn-ghost" id="btn-footer-inquiry">Book Wholesale Demo</button>
+        <span>© 2026 Chroma Luxe Atelier</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SHOPPING BAG DRAWER -->
+  <div class="drawer-overlay" id="bag-overlay"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping Bag">
+    <div style="padding:24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div class="eyebrow" style="margin:0;">Your Selection</div>
+        <h3 class="font-serif" style="font-size:1.8rem;margin:2px 0 0;">Shopping Bag</h3>
+      </div>
+      <button class="modal-close" style="position:static;" id="btn-close-bag" aria-label="Close bag">✕</button>
+    </div>
+    <div id="bag-items" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;"></div>
+    <div style="padding:22px 24px;border-top:1px solid var(--border);background:#08080e;">
+      <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--gold-light);margin-bottom:8px;">
+        <span>Launch Offer Savings</span>
+        <strong id="bag-savings">₹0</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;margin-bottom:16px;">
+        <span>Total Payable</span>
+        <span id="bag-total">₹0</span>
+      </div>
+      <button class="btn-gold" id="btn-checkout" style="width:100%;">Confirm Order Request</button>
+    </div>
+  </aside>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="overlay" id="qv-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-qv" aria-label="Close quick view">✕</button>
+      <div class="qv-grid" id="qv-content"></div>
+    </div>
+  </div>
+
+  <!-- CLIENT & WHOLESALE INQUIRY MODAL -->
+  <div class="overlay" id="inquiry-modal">
+    <div class="modal-card narrow">
+      <button class="modal-close" id="btn-close-inquiry" aria-label="Close inquiry">✕</button>
+      <div id="inquiry-form-wrap">
+        <div class="eyebrow">Concierge Desk</div>
+        <h3 class="font-serif" style="font-size:2.1rem;margin:0 0 6px;">Client &amp; Wholesale Inquiry</h3>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 20px;">Request bulk salon pricing, private-label samples, or a live 3D showcase demo.</p>
+        <form id="inquiry-form">
+          <div class="form-field">
+            <label for="inq-product">Selected Product / Interest</label>
+            <input id="inq-product" type="text" required />
+          </div>
+          <div class="form-field">
+            <label for="inq-name">Your Name / Studio</label>
+            <input id="inq-name" type="text" placeholder="e.g. Riya Sharma · Luxe Salon" required />
+          </div>
+          <div class="form-field">
+            <label for="inq-phone">WhatsApp / Phone</label>
+            <input id="inq-phone" type="tel" placeholder="+91 98XXXXXXXX" required />
+          </div>
+          <div class="form-field">
+            <label for="inq-qty">Order Type</label>
+            <select id="inq-qty">
+              <option>Personal / Gift Set (1–5 units)</option>
+              <option>Salon / Makeup Artist Kit (10–50 units)</option>
+              <option>Wholesale Distributor (100+ units)</option>
+              <option>Custom Website / 3D Pitch Demo</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="inq-note">Notes</label>
+            <textarea id="inq-note" rows="3" placeholder="Tell us your preferred shades or timeline..."></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;">Submit Inquiry</button>
+        </form>
+      </div>
+      <div id="inquiry-success" style="display:none;text-align:center;padding:24px 0;">
+        <div class="eyebrow">Inquiry Received</div>
+        <h3 class="font-serif" style="font-size:2.1rem;margin:6px 0 12px;">Thank You!</h3>
+        <p style="color:#c4c2d0;font-size:0.9rem;line-height:1.6;">
+          Our concierge team has logged your request for <strong id="inq-confirm-prod"></strong>. We will reach out on WhatsApp within 2 business hours.
+        </p>
+        <button class="btn-gold" id="btn-inq-done" style="margin-top:20px;">Back To Showcase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
